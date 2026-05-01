@@ -85,6 +85,18 @@
 ## Scroll the buffer contents per half-screen instead of per line.
 # set jumpyscrolling
 
+## In jump mode, match characters inside words instead of only word starts.
+# set jump-mode-inside
+
+## In jump mode, center the viewport after jumping to the selected match.
+# set jump-mode-center
+
+## In jump mode, use reverse video instead of the spotlight color for labels.
+# set jump-mode-no-color
+
+## The characters used as labels for visible jump-mode matches.
+# set jump-mode-label-chars "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
 ## Display line numbers to the left (and any anchors in the margin).
 # set linenumbers
 

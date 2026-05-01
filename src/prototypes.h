@@ -132,6 +132,7 @@ extern regex_t quotereg;
 #endif
 
 extern char *word_chars;
+extern char *jump_mode_label_chars;
 
 extern ssize_t tabsize;
 
@@ -500,6 +501,9 @@ void put_or_lift_anchor(void);
 void to_prev_anchor(void);
 void to_next_anchor(void);
 #endif
+
+/* All functions in jump.c. */
+void do_jump(void);
 
 /* Most functions in text.c. */
 #ifndef NANO_TINY

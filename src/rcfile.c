@@ -104,6 +104,10 @@ static const rcoption rcopts[] = {
 	{"guidestripe", 0},
 	{"indicator", INDICATOR},
 	{"jumpyscrolling", JUMPY_SCROLLING},
+	{"jump-mode-inside", JUMP_INSIDE},
+	{"jump-mode-center", JUMP_CENTER},
+	{"jump-mode-no-color", JUMP_NOCOLOR},
+	{"jump-mode-label-chars", 0},
 	{"locking", LOCKING},
 	{"matchbrackets", 0},
 	{"minibar", MINIBAR},
@@ -279,6 +283,8 @@ keystruct *strtosc(const char *input)
 		s->func = report_cursor_position;
 	else if (!strcmp(input, "gotoline"))
 		s->func = do_gotolinecolumn;
+	else if (!strcmp(input, "jump"))
+		s->func = do_jump;
 #ifdef ENABLE_JUSTIFY
 	else if (!strcmp(input, "justify"))
 		s->func = do_justify;
@@ -1680,6 +1686,25 @@ void parse_rcfile(FILE *rcstream, bool just_syntax, bool intros_only)
 			backup_dir = mallocstrcpy(backup_dir, argument);
 		else if (strcmp(option, "wordchars") == 0)
 			word_chars = mallocstrcpy(word_chars, argument);
+		else if (strcmp(option, "jump-mode-label-chars") == 0) {
+			bool duplicate = FALSE;
+
+			if (*argument == '\0')
+				jot_error(N_("Non-empty string required"));
+			else {
+				for (const char *character = argument; *character != '\0'; character++) {
+					if (strchr(character + 1, *character) != NULL) {
+						duplicate = TRUE;
+						break;
+					}
+				}
+
+				if (duplicate)
+					jot_error(N_("Duplicate label character"));
+				else
+					jump_mode_label_chars = mallocstrcpy(jump_mode_label_chars, argument);
+			}
+		}
 		else if (strcmp(option, "guidestripe") == 0) {
 			if (!parse_num(argument, &stripe_column) || stripe_column <= 0) {
 				jot_error(N_("Guide column \"%s\" is invalid"), argument);

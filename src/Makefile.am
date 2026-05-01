@@ -33,6 +33,7 @@ nano_SOURCES = \
 		global.c \
 		help.c \
 		history.c \
+		jump.c \
 		move.c \
 		nano.c \
 		prompt.c \

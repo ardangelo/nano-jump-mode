@@ -194,6 +194,19 @@ and how much of the buffer is covered by the viewport.
 .B set jumpyscrolling
 Scroll the buffer contents per half-screen instead of per line.
 .TP
+.B set jump-mode-inside
+In jump mode, match characters inside words instead of only word starts.
+.TP
+.B set jump-mode-center
+In jump mode, center the viewport after jumping to the selected match.
+.TP
+.B set jump-mode-no-color
+In jump mode, use reverse video instead of the spotlight color for labels.
+.TP
+.BI "set jump-mode-label-chars \"" characters "\""
+Set the characters used as labels for visible jump-mode matches.
+The string must not be empty and must not contain duplicate characters.
+.TP
 .B set keycolor \fR[\fBbold,\fR][\fBitalic,\fR]\fIfgcolor\fB,\fIbgcolor\fR
 Use this color combination for the shortcut key combos
 in the two help lines at the bottom of the screen.
@@ -702,6 +715,10 @@ Searches the next occurrence in the backward direction.
 .TP
 .B findnext
 Searches the next occurrence in the forward direction.
+.TP
+.B jump
+Starts jump mode, which labels visible matches for a typed character and
+then jumps to the selected match.
 .TP
 .B replace
 Interactively replaces text within the current buffer.

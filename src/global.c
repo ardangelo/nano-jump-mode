@@ -602,6 +602,7 @@ void shortcut_init(void)
 #endif
 	const char *replace_gist = N_("Replace a string or a regular expression");
 	const char *gotoline_gist = N_("Go to line and column number");
+	const char *jump_gist = N_("Enter jump mode");
 #ifndef NANO_TINY
 	const char *bracket_gist = N_("Go to the matching bracket");
 	const char *mark_gist = N_("Mark text starting from the cursor position");
@@ -812,6 +813,8 @@ void shortcut_init(void)
 	add_to_funcs(do_search_forward, MMAIN|MHELP,
 			N_("Where Is"), WHENHELP(whereis_gist), TOGETHER);
 
+	add_to_funcs(do_jump, MMAIN,
+			N_("Jump"), WHENHELP(jump_gist), TOGETHER);
 	add_to_funcs(do_replace, MMAIN,
 			N_("Replace"), WHENHELP(replace_gist), TOGETHER);
 
@@ -1256,7 +1259,7 @@ void shortcut_init(void)
 		add_to_sclist(MMAIN, "^W", 0, do_writeout, 0);
 		add_to_sclist(MMAIN, "^O", 0, do_insertfile, 0);
 		add_to_sclist(MMAIN|MBROWSER|MHELP, "^D", 0, do_findprevious, 0);
-		add_to_sclist(MMAIN|MBROWSER|MHELP, "^G", 0, do_findnext, 0);
+		add_to_sclist(MBROWSER, "^G", 0, do_findnext, 0);
 		add_to_sclist(MMAIN, "^R", 0, do_replace, 0);
 		add_to_sclist(MMAIN, "^T", 0, do_gotolinecolumn, 0);
 		add_to_sclist(MMAIN, "^P", 0, report_cursor_position, 0);
@@ -1269,7 +1272,7 @@ void shortcut_init(void)
 		add_to_sclist(MMAIN, "^C", 0, copy_text, 0);
 		add_to_sclist(MMAIN, "^V", 0, paste_text, 0);
 	} else {
-		add_to_sclist((MMOST|MBROWSER) & ~MFINDINHELP, "^G", 0, do_help, 0);
+		add_to_sclist((MMOST|MBROWSER) & ~(MMAIN|MFINDINHELP), "^G", 0, do_help, 0);
 		add_to_sclist(MMAIN|MBROWSER|MHELP, "^X", 0, do_exit, 0);
 		if (!ISSET(PRESERVE))
 			add_to_sclist(MMAIN, "^S", 0, do_savefile, 0);
@@ -1288,6 +1291,7 @@ void shortcut_init(void)
 		add_to_sclist(MMOST, "^H", '\b', do_backspace, 0);
 		add_to_sclist(MMOST, "^D", 0, do_delete, 0);
 	}
+	add_to_sclist(MMAIN, "^G", 0, do_jump, 0);
 	add_to_sclist(MMOST, "Bsp", KEY_BACKSPACE, do_backspace, 0);
 	add_to_sclist(MMOST, "Sh-Del", SHIFT_DELETE, do_backspace, 0);
 	add_to_sclist(MMOST, "Del", KEY_DC, do_delete, 0);

@@ -410,10 +410,10 @@ and @code{2} when the last open buffer was discarded
 @node The help viewer
 @chapter The help viewer
 
-The built-in help in @command{nano} is available by pressing @kbd{^G}.
+The built-in help in @command{nano} is available by pressing @kbd{F1}.
 It is fairly self-explanatory.  It documents the various parts of the
 editor and the available keystrokes.  Navigation is via the @kbd{^Y} (Page Up)
-and @kbd{^V} (Page Down) keys.  @kbd{^X} exits from the help viewer.
+and @kbd{^V} (Page Down) keys.  @kbd{^X} or @kbd{^G} exits from the help viewer.
 
 
 @node The file browser
@@ -821,7 +821,7 @@ behavior --- the only behavior that @command{nano} knew.
 Use key bindings similar to the ones that most modern programs use:
 @kbd{^X} cuts, @kbd{^C} copies, @kbd{^V} pastes,
 @kbd{^Z} undoes, @kbd{^Y} redoes,
-@kbd{^F} searches forward, @kbd{^G} searches next,
+@kbd{^F} searches forward, @kbd{^G} enters jump mode,
 @kbd{^S} saves, @kbd{^O} opens a file, @kbd{^Q} quits,
 and (when the terminal permits) @kbd{^H} shows help.
 Furthermore, @kbd{^A} sets the mark, @kbd{^B} searches backward,
@@ -1043,6 +1043,19 @@ and how much of the buffer is covered by the viewport.
 
 @item set jumpyscrolling
 Scroll the buffer contents per half-screen instead of per line.
+
+@item set jump-mode-inside
+In jump mode, match characters inside words instead of only word starts.
+
+@item set jump-mode-center
+In jump mode, center the viewport after jumping to the selected match.
+
+@item set jump-mode-no-color
+In jump mode, use reverse video instead of the spotlight color for labels.
+
+@item set jump-mode-label-chars "@var{characters}"
+Set the characters used as labels for visible jump-mode matches.
+The string must not be empty and must not contain duplicate characters.
 
 @anchor{@code{set keycolor}}
 @item set keycolor [bold,][italic,]@var{fgcolor},@var{bgcolor}
@@ -1586,6 +1599,10 @@ Searches the next occurrence in the backward direction.
 
 @item findnext
 Searches the next occurrence in the forward direction.
+
+@item jump
+Starts jump mode, which labels visible matches for a typed character and
+then jumps to the selected match.
 
 @item replace
 Interactively replaces text within the current buffer.
